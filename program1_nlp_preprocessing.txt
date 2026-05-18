@@ -1,0 +1,65 @@
+# Program-1
+# Aim:
+# Write a Python program for the following preprocessing
+# of text in NLP:
+# 1. Tokenization
+# 2. Filtration
+# 3. Script Validation
+# 4. Stop Word Removal
+# 5. Stemming
+
+# Import required libraries
+import nltk
+import re
+
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+
+# Download NLTK data
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Input text
+text = "Natural Language Processing is very interesting!"
+
+print("Original Text:")
+print(text)
+
+# Tokenization
+tokens = word_tokenize(text)
+print("\nTokens:")
+print(tokens)
+
+# Filtration (remove special characters)
+filtered = re.sub(r'[^a-zA-Z ]', '', text)
+print("\nFiltered Text:")
+print(filtered)
+
+# Script Validation
+if filtered.isascii():
+    print("\nValid English Script")
+else:
+    print("\nInvalid Script")
+
+# Stop Word Removal
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word for word in tokens
+    if word.lower() not in stop_words
+]
+
+print("\nAfter Stop Word Removal:")
+print(filtered_words)
+
+# Stemming
+stemmer = PorterStemmer()
+
+stemmed_words = [
+    stemmer.stem(word)
+    for word in filtered_words
+]
+
+print("\nStemmed Words:")
+print(stemmed_words)

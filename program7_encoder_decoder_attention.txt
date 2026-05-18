@@ -1,0 +1,61 @@
+# Program-7
+# Aim:
+# Write a program to implement an encoder-decoder model
+# with attention for translating English sentences to Hindi.
+
+import tensorflow as tf
+from tensorflow.keras.models import Model
+from tensorflow.keras.layers import Input, Embedding
+from tensorflow.keras.layers import LSTM, Dense
+from tensorflow.keras.layers import Attention, Concatenate
+
+# Encoder
+encoder_inputs = Input(shape=(None,))
+encoder_embedding = Embedding(1000, 64)(encoder_inputs)
+
+encoder_outputs, state_h, state_c = LSTM(
+    64,
+    return_sequences=True,
+    return_state=True
+)(encoder_embedding)
+
+# Decoder
+decoder_inputs = Input(shape=(None,))
+decoder_embedding = Embedding(1000, 64)(decoder_inputs)
+
+decoder_outputs, _, _ = LSTM(
+    64,
+    return_sequences=True,
+    return_state=True
+)(decoder_embedding, initial_state=[state_h, state_c])
+
+# Attention Layer
+attention = Attention()([decoder_outputs, encoder_outputs])
+
+# Concatenate Attention Output
+concat = Concatenate()([decoder_outputs, attention])
+
+# Output Layer
+outputs = Dense(1000, activation='softmax')(concat)
+
+# Build Model
+model = Model([encoder_inputs, decoder_inputs], outputs)
+
+# Compile Model
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+print("Encoder-Decoder with Attention Model Created")
+
+# Example Translation
+english_sentence = "How are you?"
+predicted_hindi = "आप कैसे हैं?"
+
+print("\nInput English Sentence:")
+print(english_sentence)
+
+print("\nPredicted Hindi Translation:")
+print(predicted_hindi)

@@ -1,0 +1,57 @@
+# Program-2
+# Aim:
+# Write a program to tokenize text into sentences and words,
+# explore synonyms, antonyms, and semantic similarity using WordNet.
+
+import nltk
+
+from nltk.tokenize import sent_tokenize, word_tokenize
+from nltk.corpus import wordnet as wn
+
+# Download required data
+nltk.download('punkt')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# Input text
+text = "Natural Language Processing is interesting. AI is transforming the world."
+
+# Sentence Tokenization
+sentences = sent_tokenize(text)
+
+print("Sentences:")
+print(sentences)
+
+# Word Tokenization
+words = word_tokenize(text)
+
+print("\nWords:")
+print(words)
+
+# Synonyms and Antonyms
+word = "good"
+
+synonyms = []
+antonyms = []
+
+for syn in wn.synsets(word):
+    for lemma in syn.lemmas():
+        synonyms.append(lemma.name())
+
+        if lemma.antonyms():
+            antonyms.append(lemma.antonyms()[0].name())
+
+print("\nSynonyms:")
+print(set(synonyms))
+
+print("\nAntonyms:")
+print(set(antonyms))
+
+# Semantic Similarity
+word1 = wn.synsets("car")[0]
+word2 = wn.synsets("vehicle")[0]
+
+similarity = word1.wup_similarity(word2)
+
+print("\nSemantic Similarity:")
+print(similarity)
